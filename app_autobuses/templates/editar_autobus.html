@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Autobús - Central Camionera</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            background-color: white;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            max-width: 400px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+        .volver {
+            display: inline-block;
+            margin-top: 15px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Editar Autobús</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>ID Autobús:</label>
+            <input type="text" name="id_autobus" value="{{ autobus.id_autobus }}" required maxlength="10">
+        </div>
+
+        <div class="form-group">
+            <label>Número Económico:</label>
+            <input type="text" name="numero_economico" value="{{ autobus.numero_economico }}" required maxlength="20">
+        </div>
+
+        <div class="form-group">
+            <label>Placa:</label>
+            <input type="text" name="placa" value="{{ autobus.placa }}" required maxlength="10">
+        </div>
+
+        <div class="form-group">
+            <label>Marca:</label>
+            <input type="text" name="marca" value="{{ autobus.marca }}" required maxlength="50">
+        </div>
+
+        <div class="form-group">
+            <label>Capacidad de Pasajeros:</label>
+            <input type="number" name="capacidad_pasajeros" value="{{ autobus.capacidad_pasajeros }}" required min="1" max="100">
+        </div>
+
+        <div class="form-group">
+            <label>Tipo de Servicio:</label>
+            <select name="tipo_servicio" required>
+                <option value="Ejecutivo" {% if autobus.tipo_servicio == 'Ejecutivo' %}selected{% endif %}>Ejecutivo</option>
+                <option value="Económico" {% if autobus.tipo_servicio == 'Económico' %}selected{% endif %}>Económico</option>
+                <option value="Primera Clase" {% if autobus.tipo_servicio == 'Primera Clase' %}selected{% endif %}>Primera Clase</option>
+                <option value="Lujo" {% if autobus.tipo_servicio == 'Lujo' %}selected{% endif %}>Lujo</option>
+            </select>
+        </div>
+
+        <button type="submit">Actualizar</button>
+    </form>
+    
+    <a href="/" class="volver">Volver al listado</a>
+</body>
+</html>
